@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481075235165",
+    "project_id": "hijack-591f1",
+    "storage_bucket": "hijack-591f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481075235165:android:6c5a386ffdd10abe4480b4",
+        "android_client_info": {
+          "package_name": "com.example.hijact_basecamp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVwymh3tcrfJWfIi5LSur19J5GuAEG-dI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
