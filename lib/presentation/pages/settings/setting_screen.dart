@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hijact_basecamp/core/utils/extensions/extensions.dart';
 import 'package:hijact_basecamp/presentation/pages/settings/bluetooth_screen.dart';
+import 'package:hijact_basecamp/presentation/pages/settings/esp32_monitor_screen.dart';
 import 'package:hijact_basecamp/presentation/pages/settings/setting_controller.dart';
+import 'package:hijact_basecamp/presentation/pages/settings/wifi_screen.dart';
 import 'package:hijact_basecamp/presentation/widgets/header.dart';
 
 class SettingScreen extends ConsumerStatefulWidget {
@@ -51,12 +53,26 @@ class _SettingScreenState extends ConsumerState<SettingScreen>
                   ),
                   ListTile(
                     onTap:
-                        () => Navigator.pushNamed(
-                          context,
-                          BluetoothScreen.routeName,
-                        ),
+                        () =>
+                            Navigator.pushNamed(context, WifiScreen.routeName),
                     title: Text(
                       "Koneksi Wi-Fi",
+                      style: context.text.titleMedium,
+                    ),
+                    subtitle: Text(
+                      "Koneksi ke perangkat Wi-Fi untuk mengakses data",
+                      style: context.text.bodySmall,
+                    ),
+                    leading: Icon(Icons.wifi, size: 24),
+                  ),
+                  ListTile(
+                    onTap:
+                        () => Navigator.pushNamed(
+                          context,
+                          ESP32MonitorScreen.routeName,
+                        ),
+                    title: Text(
+                      "Monitor Wi-Fi",
                       style: context.text.titleMedium,
                     ),
                     subtitle: Text(

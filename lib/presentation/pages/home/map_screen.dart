@@ -8,6 +8,7 @@ import 'package:hijact_basecamp/presentation/pages/home/widgets/map_controller.d
 import 'package:hijact_basecamp/presentation/pages/home/widgets/pulsating_marker.dart';
 import 'package:hijact_basecamp/presentation/providers/bluetooth_provider.dart';
 import 'package:hijact_basecamp/presentation/providers/location_provider.dart';
+import 'package:hijact_basecamp/presentation/providers/websocket_provider.dart';
 import 'package:hijact_basecamp/presentation/widgets/custome_filled_button.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -28,13 +29,15 @@ class _MapScreenState extends ConsumerState<MapScreen>
   Widget build(BuildContext context) {
     final locationNotifierProvider = ref.read(locationProvider.notifier);
     final btConnection = ref.watch(bluetoothProvider);
+    final ws = ref.watch(webSocketProvider);
 
     if (gpxPoints == null && widget.data["from"] == "gpx") {
       loadGpxPoints();
     }
 
-    ref.listen(bluetoothProvider, (prev, next) {
-      if (next.hasil["emergency"] != null && next.hasil["emergency"]) {
+    ref.listen(webSocketProvider, (prev, next) {
+      if (next.latestData["emergency"] != null &&
+          next.latestData["emergency"]) {
         triggerEmergency();
       } else {
         stopEmergency();
@@ -97,14 +100,21 @@ class _MapScreenState extends ConsumerState<MapScreen>
                       ),
                     ],
                   ),
-                  if (btConnection.hasil["emergency"] != null &&
-                      btConnection.hasil["emergency"]) ...[
+                  if (ws.latestData["emergency"] != null &&
+                      ws.latestData["emergency"]) ...[
                     MarkerLayer(
                       markers: [
                         Marker(
                           width: 60,
                           height: 60,
-                          point: LatLng(-7.91055566710264, 112.62600048432347),
+                          point: LatLng(
+                            ws.latestData["lat"] != 0
+                                ? ws.latestData["lat"]
+                                : -7.91055566710264,
+                            ws.latestData["long"] != 0
+                                ? ws.latestData["long"]
+                                : 112.62600048432347,
+                          ),
                           child: GestureDetector(
                             onTap: () {
                               showModalBottomSheet(

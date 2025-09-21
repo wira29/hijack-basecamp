@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hijact_basecamp/core/theme/color_pallete.dart';
 import 'package:hijact_basecamp/core/utils/extensions/extensions.dart';
 import 'package:hijact_basecamp/presentation/providers/bluetooth_provider.dart';
+import 'package:hijact_basecamp/presentation/providers/websocket_provider.dart';
 
 class Header extends ConsumerWidget {
   const Header({super.key});
@@ -11,6 +12,7 @@ class Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final btConnection = ref.watch(bluetoothProvider);
+    final ws = ref.watch(webSocketProvider);
 
     print("hasil: ${btConnection.hasil}");
 
@@ -27,7 +29,8 @@ class Header extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${btConnection.hasil["temp_lingkungan"]}°C",
+                  // "${btConnection.hasil["temp_lingkungan"]}°C",
+                  "${ws.latestData["temp_lingkungan"]}°C",
                   style: context.text.titleMedium,
                 ),
                 Text("Cuaca hari ini", style: context.text.bodySmall),
